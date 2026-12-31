@@ -1,0 +1,6 @@
+# cover.out is generated during make coverage
+profile: cover.out
+
+threshold: # decimals are ignored by go-test-coverage
+  package: 83
+  total: 83

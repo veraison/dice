@@ -9,5 +9,5 @@
 # Make targets
 
 * `make test` (or just `make`) to run the unit tests;
-* `make coverage` to get code coverage stats;
-* `make lint` to run the code linter (requires [golangci-lint](https://golangci-lint.run/usage/install/)).
+* `make coverage` to check code coverage against the thresholds in `.testcoverage.yml`;
+* `make lint` to run the code linter.
