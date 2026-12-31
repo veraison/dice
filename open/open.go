@@ -535,6 +535,11 @@ func (o *X509CdiCert) PopulateFromX509Cert(x509Cert *x509.Certificate) error {
 
 // GetEntry returns an Entry popluated from the X509CdiCert.
 func (o *X509CdiCert) GetEntry() *Entry {
+	mode := OdmInvalid
+	if o.Mode >= 0 && o.Mode < asn1.Enumerated(OdmInvalid) {
+		mode = Mode(o.Mode)
+	}
+
 	return &Entry{
 		UdsID:                   o.GetUdsID(),
 		CdiID:                   o.GetCdiID(),
@@ -544,6 +549,6 @@ func (o *X509CdiCert) GetEntry() *Entry {
 		ConfigurationDescriptor: o.ConfigurationDescriptor,
 		AuthorityHash:           o.AuthorityHash,
 		AuthorityDescriptor:     o.AuthorityDescriptor,
-		Mode:                    Mode(o.Mode), //nolint:gosec
+		Mode:                    mode,
 	}
 }
