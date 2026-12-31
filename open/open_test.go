@@ -6,6 +6,7 @@ import (
 	"crypto/rand"
 	"crypto/x509"
 	"crypto/x509/pkix"
+	"encoding/asn1"
 	"fmt"
 	"math/big"
 	"os"
@@ -217,7 +218,7 @@ func Test_Config(t *testing.T) {
 		},
 		{
 			Name:          "verified boot disabled",
-			Value:         append([]byte{0x16}, bytes.Repeat([]byte{0x00}, 63)...),
+			Value:         append([]byte{0x16}, make([]byte, 63)...),
 			Test:          nil,
 			ExpectedError: "VerifiedBootEnabled bit is unset, expecting the remaining verified boot bits to be unset (found 0x16)",
 		},
@@ -313,4 +314,16 @@ func Test__SignatureVerify(t *testing.T) {
 
 	err = cert1.Cose.Verify(nil, verifier)
 	assert.NoError(t, err)
+}
+
+func Test_X509CdiCert_GetEntry_Mode(t *testing.T) {
+	for mode, expected := range map[asn1.Enumerated]Mode{
+		-1:  OdmInvalid,
+		1:   OdmNormal,
+		4:   OdmInvalid,
+		257: OdmInvalid,
+	} {
+		cert := X509CdiCert{X509CdiExt: X509CdiExt{Mode: mode}}
+		assert.Equal(t, expected, cert.GetEntry().Mode, "mode %d", mode)
+	}
 }
